@@ -21,6 +21,10 @@
   <div id="where">
     <button id="b-rooms" class="btn" aria-haspopup="true" aria-controls="menu"><span class="ico" aria-hidden="true">☰</span><span>Rooms</span></button>
     <div id="chip"><span id="chip-t"></span><span id="badge" hidden>Stand-in test picture</span></div>
+    <div id="floorbox" hidden>
+      <div id="floors" role="group" aria-label="View from floor" title="View from another floor (Page Up / Page Down)"></div>
+      <div id="floornote"></div>
+    </div>
   </div>
   <div id="cardbox" class="folded">
     <button id="b-fold" class="btn small" aria-expanded="false" aria-controls="cardhost">Map</button>
@@ -32,12 +36,20 @@
     <div id="bar">
       <button id="b-tour" class="btn accent" hidden aria-pressed="false">Play tour</button>
       <button id="b-motion" class="btn" hidden aria-pressed="false">Motion: off</button>
+      <button id="b-rings" class="btn" hidden aria-pressed="true" title="Show or hide the rings on the floor (H)">Rings: on</button>
       <button id="b-centre" class="btn">Re-centre</button>
       <button id="b-vr" class="btn">VR box</button>
       <button id="b-xr" class="btn" hidden>Headset</button>
       <button id="b-full" class="btn" hidden>Full screen</button>
       <button id="b-music" class="btn" hidden aria-pressed="false">Music: off</button>
+      <button id="b-video" class="btn" hidden>Video</button>
     </div>
+  </div>
+</div>
+<div id="vidbox" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <div class="vbox">
+    <div class="vhead"><span class="eyebrow" id="vid-title">Video</span><button id="b-vid-x" class="btn small" aria-label="Close the video">Close</button></div>
+    <video id="vid" controls playsinline muted preload="none"></video>
   </div>
 </div>
 <nav id="menu" hidden aria-label="Rooms">
@@ -51,6 +63,7 @@
   <div id="vrbar">
     <button id="b-vr-x" class="btn small">✕ Exit</button>
     <button id="b-vr-c" class="btn small">Re-centre</button>
+    <button id="b-vr-f" class="btn small" hidden title="View from the next floor">Floor</button>
     <button id="b-vr-s" class="btn small" aria-expanded="false" aria-controls="vrset">Settings</button>
   </div>
   <form id="vrset" hidden onsubmit="return false">
@@ -77,6 +90,7 @@
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="wait" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
 <noscript><p style="color:#fff;padding:24px">This page needs JavaScript.</p></noscript>
 <script type="module" src="js/app.js"></script>
 </body>
