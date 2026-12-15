@@ -14,12 +14,13 @@
 <link rel="stylesheet" href="vr.css">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
 </head>
-<body>
+<body data-marks="dots">
 <canvas id="view" aria-label="360-degree view"></canvas>
 <div id="loadbar" aria-hidden="true"><i></i></div>
 <div id="ui" hidden>
   <div id="where">
     <button id="b-rooms" class="btn" aria-haspopup="true" aria-controls="menu"><span class="ico" aria-hidden="true">☰</span><span>Rooms</span></button>
+    <button id="b-top" class="btn" hidden title="The whole home from above (T)"><span class="ico" aria-hidden="true">⌗</span><span>Top view</span></button>
     <div id="chip"><span id="chip-t"></span><span id="badge" hidden>Stand-in test picture</span></div>
     <div id="floorbox" hidden>
       <div id="floors" role="group" aria-label="View from floor" title="View from another floor (Page Up / Page Down)"></div>
@@ -36,7 +37,7 @@
     <div id="bar">
       <button id="b-tour" class="btn accent" hidden aria-pressed="false">Play tour</button>
       <button id="b-motion" class="btn" hidden aria-pressed="false">Motion: off</button>
-      <button id="b-rings" class="btn" hidden aria-pressed="true" title="Show or hide the rings on the floor (H)">Rings: on</button>
+      <button id="b-rings" class="btn" hidden aria-pressed="true" title="Show or hide the small markers on the floor (H)">Markers: on</button>
       <button id="b-centre" class="btn">Re-centre</button>
       <button id="b-vr" class="btn">VR box</button>
       <button id="b-xr" class="btn" hidden>Headset</button>
@@ -51,6 +52,13 @@
     <div class="vhead"><span class="eyebrow" id="vid-title">Video</span><button id="b-vid-x" class="btn small" aria-label="Close the video">Close</button></div>
     <video id="vid" controls playsinline muted preload="none"></video>
   </div>
+</div>
+<div id="topbox" hidden role="dialog" aria-modal="true" aria-labelledby="top-title">
+  <div class="thead">
+    <div class="ttxt"><span class="eyebrow" id="top-eb"></span><span id="top-title">Top view</span><span id="top-note"></span></div>
+    <button id="b-top-x" class="btn small" aria-label="Back to the 360 view">Back to 360°</button>
+  </div>
+  <div id="topstage"><div id="topwrap"><img id="topimg" alt="The home seen from above" draggable="false"><svg id="topsvg" aria-hidden="true"></svg><div id="toplabels"></div><i id="tophere" hidden aria-hidden="true"></i></div></div>
 </div>
 <nav id="menu" hidden aria-label="Rooms">
   <div class="mhead"><span class="eyebrow">B-104 · 4 BHK</span><button id="b-menu-x" class="btn small" aria-label="Close">Close</button></div>
@@ -79,7 +87,7 @@
   <div class="sbox">
     <div class="eyebrow">B-104 · 4 BHK</div>
     <h1>360° views</h1>
-    <p>Stand at points around the flat and look in every direction. Rings on the floor take you to the next room.</p>
+    <p>Stand at points around the flat and look in every direction. Click or tap the floor to walk to the next spot.</p>
     <div class="sbtns">
       <button id="b-look" class="big accent" disabled>Look around</button>
       <button id="b-box" class="big" disabled>VR box</button>
